@@ -151,6 +151,13 @@
   flex: 1;
 }
 
+/* Quand le panneau est ouvert, la légende se déplace en bas à gauche pour ne pas
+   être couverte par le panneau qui occupe toute la hauteur en bas à droite. */
+.map-shell:has(.zone-panel) .map-legend {
+  right: auto;
+  left: 1rem;
+}
+
 /* Panneau de détail de zone */
 .zone-panel {
   position: absolute;

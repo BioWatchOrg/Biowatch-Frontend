@@ -10,16 +10,17 @@ const PAD = 8;
 
 /** Courbe de `score_global` dans le temps (échelle fixe 0–100). Les buckets sans score sont ignorés. */
 function ScoreHistoryChart({ history }: ScoreHistoryChartProps) {
-  const points = history.filter(
-    (p): p is ZoneHistoryPoint & { score_global: number } => p.score_global !== null,
-  );
+  const points = history
+    .filter((p): p is ZoneHistoryPoint & { score_global: number } => p.score_global !== null)
+    .sort((a, b) => a.bucket_id.localeCompare(b.bucket_id));
 
   if (points.length < 2) {
     return <p className="zone-panel-missing">Historique indisponible.</p>;
   }
 
   const x = (i: number) => PAD + (i * (WIDTH - 2 * PAD)) / (points.length - 1);
-  const y = (score: number) => HEIGHT - PAD - (score / 100) * (HEIGHT - 2 * PAD);
+  const y = (score: number) =>
+    HEIGHT - PAD - (Math.min(100, Math.max(0, score)) / 100) * (HEIGHT - 2 * PAD);
   const line = points.map((p, i) => `${x(i)},${y(p.score_global)}`).join(' ');
   const first = points[0].bucket_id;
   const last = points[points.length - 1].bucket_id;
